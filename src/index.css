@@ -1124,3 +1124,467 @@ img {
     min-height: 250px;
   }
 }
+
+
+/* =====================================
+   CLASSIC NAVY BLUE THEME
+===================================== */
+
+:root {
+  color: #182230;
+
+  --background: #f8f7f4;
+  --green: #243e63;
+  --dark: #182230;
+  --muted: #68717e;
+  --line: #d9dfe7;
+}
+
+/* Primary Button */
+
+.button {
+  background: #243e63;
+}
+
+.button:hover {
+  background: #16263f;
+}
+
+/* About Section */
+
+.about-section {
+  background: #e9edf3;
+}
+
+.large-paragraph {
+  color: #4d5969;
+}
+
+/* Portrait & Image Fallback */
+
+.portrait,
+.photo-fallback {
+  background: #dfe6ef;
+}
+
+.photo-fallback {
+  color: #243e63;
+}
+
+/* Experience */
+
+.experience-row:hover {
+  background: #edf0f5;
+}
+
+/* Projects */
+
+.project-section {
+  background: #eef0f4;
+}
+
+.project-image {
+  background: #dfe6ef;
+}
+
+.project-type {
+  background: #dfe6ef;
+  color: #243e63;
+}
+
+.project-card:nth-child(2n) .project-type {
+  background: #e5e9f0;
+  color: #344965;
+}
+
+/* Gallery */
+
+.gallery-image {
+  background: #dfe6ef;
+}
+
+/* Credentials */
+
+.credentials-banner {
+  background: #e1e7ef;
+}
+
+.certificate-image {
+  background: #edf0f5;
+}
+
+/* Resume Viewer */
+
+.resume-viewer,
+.resume-image-container {
+  background: #e5e9ef;
+}
+
+.resume-controls button:hover,
+.resume-download-icon:hover {
+  background: #e9edf3;
+}
+
+/* Footer */
+
+.footer {
+  background: #16263f;
+  color: #f8f7f4;
+}
+
+.footer .eyebrow {
+  color: #a8b9d0;
+}
+
+.footer-main em {
+  color: #b5c8e3;
+}
+
+.footer-social {
+  border-bottom-color: #8398b5;
+}
+
+.footer-bottom {
+  border-top-color: #364a66;
+  color: #b5c2d4;
+}
+
+/* Lightbox */
+
+.lightbox {
+  background: rgba(12, 22, 39, 0.96);
+}
+
+
+/* ABOUT SECTION PHOTO */
+
+.about-portrait {
+  width: 100%;
+  max-width: 340px;
+  margin: 30px 0 0;
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 70%;
+}
+
+.about-portrait figcaption {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #52667e;
+}
+
+@media (max-width: 768px) {
+  .about-portrait {
+    max-width: 100%;
+    margin: 24px 0 32px;
+  }
+}
+
+.hero-content > .eyebrow,
+.section-heading > .eyebrow,
+.page-header > .eyebrow,
+.footer .eyebrow {
+  display: none;
+}
+
+
+/* =====================================
+   VOLUNTEERING
+===================================== */
+
+.volunteering-heading {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 400;
+  margin-bottom: 40px;
+}
+
+.volunteering-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 32px;
+}
+
+.volunteering-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.volunteering-image {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #dfe6ef;
+}
+
+.volunteering-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.volunteering-card:hover img {
+  transform: scale(1.04);
+}
+
+.volunteering-period {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  color: #68717e;
+}
+
+.volunteering-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.volunteering-info h3 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.volunteering-info p {
+  margin: 0;
+  font-size: 15px;
+  color: #68717e;
+}
+
+.volunteering-info svg {
+  flex-shrink: 0;
+  color: #243e63;
+  transition: transform 0.3s ease;
+}
+
+.volunteering-card:hover .volunteering-info svg {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 768px) {
+  .volunteering-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .volunteering-heading {
+    margin-bottom: 28px;
+  }
+
+  .volunteering-info h3 {
+    font-size: 21px;
+  }
+}
+
+
+/* =====================================
+   HOME EXPERIENCE — VISUAL STORYTELLING
+===================================== */
+
+.home-experience {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.featured-experience {
+  margin-top: 40px;
+}
+
+.featured-photos {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 16px;
+}
+
+.featured-main-photo,
+.featured-side-photo {
+  display: block;
+  height: 460px;
+  overflow: hidden;
+  background: #dfe6ef;
+}
+
+.featured-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.featured-side-photo img {
+  object-position: center 65%;
+}
+
+.featured-photos a:hover img {
+  transform: scale(1.04);
+}
+
+.featured-description {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  padding: 28px 0 40px;
+  border-bottom: 1px solid #d9dfe7;
+}
+
+.experience-period {
+  color: #68717e;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.featured-description h3 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(27px, 3vw, 40px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.experience-role {
+  font-size: 16px;
+  color: #52667e;
+}
+
+.featured-description > div:last-child p {
+  line-height: 1.9;
+  color: #68717e;
+  margin-bottom: 20px;
+}
+
+/* Other experiences */
+
+.home-experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.home-experience-card {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+.home-experience-photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #dfe6ef;
+}
+
+.home-experience-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.home-experience-card:hover img {
+  transform: scale(1.04);
+}
+
+.home-experience-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+}
+
+.home-experience-info h3 {
+  font-size: 23px;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+
+.home-experience-info p {
+  color: #68717e;
+  line-height: 1.6;
+}
+
+.home-experience-info svg {
+  color: #243e63;
+  flex-shrink: 0;
+}
+
+/* Current role */
+
+.current-career {
+  margin-top: 50px;
+  padding: 30px;
+  background: #e9edf3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.current-career p {
+  color: #68717e;
+  font-size: 14px;
+}
+
+.current-career h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin: 8px 0;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .featured-main-photo,
+  .featured-side-photo {
+    height: 360px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .home-experience {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .featured-photos {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 8px;
+  }
+
+  .featured-main-photo,
+  .featured-side-photo {
+    height: 260px;
+  }
+
+  .featured-description {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .home-experience-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .current-career {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px;
+  }
+}

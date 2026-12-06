@@ -52,19 +52,29 @@ export const experiences: PortfolioItem[] = [
     organization: "PT Kentford Indonesia",
     period: "May 2026 — Aug 2026",
     category: "Technical Sales",
+    
     description:
-      "Supported technical sales and business development activities for Singapower Generator Sets across Indonesia.",
+      "Supported technical sales and business development for Singapower Generator Sets across Indonesia, combining engineering design, client consultation, B2B partnership development, and tender management to deliver solutions aligned with customer requirements and engineering standards.",
+
     highlights: [
-      "Supported technical inquiries from over 50 clients.",
-      "Engaged more than 10 prospective business partners.",
-      "Coordinated technical and commercial proposals for procurement activities.",
+      "Managed sales and technical inquiries for Singapower Generator Sets, supporting clients across Indonesia.",
+      "Developed generator set layout drawings using AutoCAD in accordance with client requirements and engineering standards.",
+      "Established B2B relationships with prospective distributors, dealers, and project partners across Sumatra and Java.",
+      "Managed tender and procurement activities for state-owned enterprise (BUMN) projects.",
+      "Coordinated the preparation and submission of technical and commercial proposals.",
     ],
+
     skills: [
-      "Generator Sets",
+      "AutoCAD",
       "Technical Sales",
-      "B2B",
+      "Generator Sets",
+      "B2B Business Development",
+      "Tender Management",
       "Procurement",
+      "Technical Documentation",
+      "Client Relations",
     ],
+
     images: [],
   },
   {
@@ -90,7 +100,12 @@ export const experiences: PortfolioItem[] = [
       "Instrumentation",
       "PID",
     ],
-    images: [],
+    images: [
+      "/images/experience/pln-ip/cover.JPG",
+      "/images/experience/pln-ip/01.jpg",
+      "/images/experience/pln-ip/02.jpg",
+      "/images/experience/pln-ip/03.jpg",
+    ],
   },
   {
     id: "pln-emi",
@@ -98,19 +113,32 @@ export const experiences: PortfolioItem[] = [
     organization: "PLN Energy Management Indonesia",
     period: "Feb 2025 — Mar 2025",
     category: "Energy Engineering",
+    
     description:
-      "Contributed to energy audits, solar power feasibility studies, and sustainable energy engineering.",
+      "Contributed to electrical engineering projects at PT PLN Energy Management Indonesia, focusing on solar power plant feasibility studies, power plant performance evaluation, and technical documentation to support operational efficiency and renewable energy development within the PLN Group.",
+
     highlights: [
-      "Developed solar power plant feasibility studies.",
-      "Analyzed power plant operational data.",
-      "Prepared technical reports and energy consumption analysis.",
+      "Developed technical studies for solar power plant (PLTS) installations, focusing on system feasibility and engineering design.",
+      "Processed and analyzed power plant audit data within the PLN Group.",
+      "Evaluated operational efficiency and system performance based on power plant audit findings.",
+      "Prepared comprehensive technical reports and engineering documentation.",
+      "Supported engineering projects through technical analysis and documentation aligned with industrial operational standards.",
     ],
+
     skills: [
-      "Energy Audit",
-      "Solar Power",
+      "Solar Power Systems",
+      "Renewable Energy",
+      "Feasibility Studies",
+      "Engineering Design",
+      "Power Plant Audit",
       "Data Analysis",
+      "Performance Evaluation",
+      "Technical Reporting",
     ],
-    images: [],
+
+    images: [
+      "/images/experience/emi/cover.jfif",
+    ],
   },
   {
     id: "laboratory",
@@ -119,18 +147,29 @@ export const experiences: PortfolioItem[] = [
     period: "Sep 2023 — Jun 2025",
     category: "Academic & Leadership",
     description:
-      "Coordinated physics laboratory activities and supervised laboratory assistants.",
+       "Facilitated physics laboratory sessions and coordinated laboratory operations at Institut Teknologi PLN. Responsibilities included technical equipment calibration, student guidance, practicum report evaluation, and supervision of laboratory assistants to ensure effective laboratory activities and academic excellence.",
     highlights: [
-      "Supervised a team of 40 laboratory assistants.",
+      "Supervised and coordinated a team of 40 laboratory assistants.",
       "Coordinated laboratory activities across five classes.",
+      "Managed laboratory equipment calibration and measurement instrumentation.",
+      "Provided conceptual and practical guidance to students during physics laboratory sessions.",
+      "Evaluated student practicum reports and provided academic feedback.",
+      "Facilitated laboratory sessions covering electricity, waves, optics, mechanics, fluids, and heat.",
       "Managed operational budgets and financial reporting.",
-    ],
+],
     skills: [
-      "Leadership",
+      "Test & Measurement Instrumentation",
+      "Equipment Calibration",
       "Laboratory Management",
+      "Technical Instruction",
+      "Leadership",
       "Team Coordination",
+      "Financial Administration",
     ],
-    images: [],
+    images: [
+      "/images/experience/laboratory/cover.jfif",
+      "/images/experience/laboratory/01.jfif",
+    ],
   },
 ];
 
@@ -199,10 +238,11 @@ export const projects: PortfolioItem[] = [
     highlights: ["Student Research Challenge"],
     skills: ["IoT", "Robotics", "Solar Energy"],
     images: [
-        "/images/projects/gorobot/cover.jfif",
+        "/images/projects/gorobot/cover.jpeg",
         "/images/projects/gorobot/01.jfif",
         "/images/projects/gorobot/02.jfif",
         "/images/projects/gorobot/03.jfif",
+        "/images/projects/gorobot/04.jfif",
     ],
   },
   {
@@ -215,7 +255,9 @@ export const projects: PortfolioItem[] = [
       "ESP32-based automatic door security system with fingerprint recognition.",
     highlights: ["Project Manager"],
     skills: ["ESP32", "Embedded Systems"],
-    images: [],
+    images: [
+        "/images/projects/door/cover.JPG",
+    ],
   },
   {
     id: "hybrid-energy",
@@ -371,15 +413,6 @@ export const certificates: Certificate[] = [
     },
   {
     id: 3,
-    title: "Microsoft Office Specialist",
-    issuer: "",
-    category: "Professional",
-    year: "",
-    image: "/certificates/mos.jpg",
-    file: "/certificates/mos.jpg",
-  },
-  {
-    id: 4,
     title: "Industrial Internship Certificate",
     issuer: "PLN Indonesia Power",
     category: "Internship",
@@ -388,7 +421,7 @@ export const certificates: Certificate[] = [
     file: "/certificates/ip.jpg",
   },
   {
-    id: 5,
+    id: 4,
     title: "Internship Certificate",
     issuer: "PLN Energy Management Indonesia",
     category: "Internship",
@@ -397,7 +430,7 @@ export const certificates: Certificate[] = [
     file: "/certificates/emi.jpg",
   },
   {
-    id: 6,
+    id: 5,
     title: "ONMIPA Mathematics Competition",
     issuer: "Institut Teknologi PLN",
     category: "Awards",
@@ -406,7 +439,7 @@ export const certificates: Certificate[] = [
     file: "/certificates/onmipa.jpg",
   },
   {
-    id: 7,
+    id: 6,
     title: "LKT-GI Competition",
     issuer: "Universitas Borobudur",
     category: "Awards",
@@ -415,7 +448,7 @@ export const certificates: Certificate[] = [
     file: "/certificates/lktigi.jpg",
   },
   {
-    id: 8,
+    id: 7,
     title: "Laboratory Assistant Certificate",
     issuer: "Institut Teknologi PLN",
     category: "Leadership",
@@ -424,7 +457,7 @@ export const certificates: Certificate[] = [
     file: "/certificates/aslab.jpg",
   },
   {
-    id: 9,
+    id: 8,
     title: "Science and Technology Department",
     issuer: "HME IT PLN",
     category: "Leadership",
@@ -433,12 +466,140 @@ export const certificates: Certificate[] = [
     file: "/certificates/hme.jpg",
   },
   {
-    id: 10,
+    id: 9,
     title: "Organizational Certificate",
     issuer: "BEM IT PLN",
     category: "Leadership",
     year: "",
     image: "/certificates/bem.jpg",
     file: "/certificates/bem.jpg",
+  },
+];
+
+
+export const volunteering: PortfolioItem[] = [
+  {
+    id: "motion-ime",
+    title: "Fan Meet Crew",
+    organization: "Motion Ime Corp",
+    period: "Dec 2025",
+    category: "Arts & Culture",
+
+    description:
+      "Supported fan meeting operations at Motion Ime Festival, coordinating artist interactions, booth activities, and communication between international guests and attendees.",
+
+    highlights: [
+      "Managed fan meeting booth operations for artists including KLP48, SPICYUUU, and influencers.",
+      "Facilitated communication between international guests and attendees using English.",
+      "Coordinated attendee queues and fan meeting activities.",
+      "Supported an organized and seamless meet-and-greet experience.",
+    ],
+
+    skills: [
+      "Event Operations",
+      "English Communication",
+      "Crowd Management",
+      "Teamwork",
+      "Interpersonal Communication",
+    ],
+
+    images: [
+      "/images/volunteering/motion-ime/cover.jfif",
+    ],
+  },
+
+  {
+    id: "cakra",
+    title: "Head of Event Division",
+    organization: "Cakra Abhipraya Responsif",
+    period: "Oct 2024 — Jan 2025",
+    category: "Education & Community Service",
+
+    description:
+      "Developed the educational event concept 'Dream Big Create Bigger' for children in the Cilincing bridge area, North Jakarta, with the aim of improving educational access and encouraging children's motivation to learn.",
+
+    highlights: [
+      "Developed the concept for the Dream Big Create Bigger educational initiative.",
+      "Led event planning for community-based educational activities.",
+      "Supported educational outreach for children in Cilincing, North Jakarta.",
+      "Participated in activities commemorating International Education Day.",
+      "Visited Rumah Belajar Merah Putih as part of community engagement activities.",
+    ],
+
+    skills: [
+      "Event Planning",
+      "Leadership",
+      "Community Engagement",
+      "Creative Concept Development",
+      "Team Coordination",
+    ],
+
+    images: [
+      "/images/volunteering/cakra/cover.jfif",
+      "/images/volunteering/cakra/01.jfif",
+      "/images/volunteering/cakra/02.jfif",
+    ],
+  },
+
+  {
+    id: "green-energy",
+    title: "Master of Ceremonies — Green Energy Education",
+    organization: "Institut Teknologi PLN",
+    period: "Sep 2024",
+    category: "Education & Sustainability",
+
+    description:
+      "Served as Master of Ceremonies for a green energy education program at SMAIT ALMAKA, Jakarta, organized alongside the Faculty of Electricity and Renewable Energy (FKET), Institut Teknologi PLN.",
+
+    highlights: [
+      "Hosted the green energy education program at SMAIT ALMAKA.",
+      "Coordinated the event flow and communication between lecturers and students.",
+      "Helped present sustainability concepts in an engaging and accessible manner.",
+      "Facilitated communication throughout the educational program.",
+    ],
+
+    skills: [
+      "Public Speaking",
+      "Event Hosting",
+      "Communication",
+      "Sustainability Education",
+      "Event Coordination",
+    ],
+
+    images: [
+      "/images/volunteering/green-energy/cover.jfif",
+      "/images/volunteering/green-energy/01.jfif",
+    ],
+  },
+
+  {
+    id: "renewable-energy",
+    title: "Master of Ceremonies — Renewable Energy Education",
+    organization: "Institut Teknologi PLN",
+    period: "Sep 2023",
+    category: "Education & Renewable Energy",
+
+    description:
+      "Served as Master of Ceremonies for a community service initiative at MA Negeri 1 Serang, led by the Faculty of Electricity and Renewable Energy (FKET), focusing on renewable energy education.",
+
+    highlights: [
+      "Hosted a renewable energy education program at MA Negeri 1 Serang.",
+      "Organized the flow of the community service event.",
+      "Facilitated communication between expert lecturers and students.",
+      "Helped make sustainable energy concepts accessible and engaging for students.",
+    ],
+
+    skills: [
+      "Public Speaking",
+      "Event Hosting",
+      "Renewable Energy Education",
+      "Communication",
+      "Community Engagement",
+    ],
+
+    images: [
+      "/images/volunteering/renewable-energy/cover.jfif",
+      "/images/volunteering/renewable-energy/01.jfif",
+    ],
   },
 ];

@@ -1,6 +1,8 @@
+
 import Resume from "./Resume";
 
 import { useEffect, useState } from "react";
+
 import {
   BrowserRouter,
   Routes,
@@ -33,9 +35,12 @@ import {
   organizations,
   skillGroups,
   certificates,
+  volunteering,
 } from "./portfolio";
 
 import type { PortfolioItem } from "./portfolio";
+
+/* SCROLL TO TOP */
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -47,6 +52,8 @@ function ScrollToTop() {
   return null;
 }
 
+/* PHOTO COMPONENT */
+
 function Photo({
   src,
   alt,
@@ -55,6 +62,10 @@ function Photo({
   alt: string;
 }) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (failed) {
     return (
@@ -73,6 +84,8 @@ function Photo({
     />
   );
 }
+
+/* NAVBAR */
 
 function Navbar() {
   const [open, setOpen] = useState(false);
@@ -126,27 +139,24 @@ function Navbar() {
   );
 }
 
+/* SECTION TITLE */
+
 function SectionTitle({
-  number,
-  label,
   title,
   description,
 }: {
-  number: string;
-  label: string;
   title: string;
   description?: string;
 }) {
   return (
     <div className="section-heading">
-      <p className="eyebrow">
-        {number} / {label}
-      </p>
       <h2>{title}</h2>
       {description && <p>{description}</p>}
     </div>
   );
 }
+
+/* HERO */
 
 function Hero() {
   return (
@@ -157,10 +167,6 @@ function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65 }}
       >
-        <p className="eyebrow">
-          Electrical Engineering / Indonesia
-        </p>
-
         <p className="hero-intro">Hello, I'm</p>
 
         <h1>Humaida.</h1>
@@ -184,10 +190,7 @@ function Hero() {
             <ArrowUpRight size={18} />
           </Link>
 
-          <Link
-            to="/resume"
-            className="text-link"
-          >
+          <Link to="/resume" className="text-link">
             View résumé <FileText size={16} />
           </Link>
         </div>
@@ -200,17 +203,22 @@ function Hero() {
         transition={{ duration: 0.9 }}
       >
         <div className="portrait">
-          <Photo src={profile.image} alt="Professional portrait" />
+          <Photo
+            src={profile.image}
+            alt="Professional portrait"
+          />
         </div>
 
         <div className="photo-caption">
-          <span>01 / Humaida</span>
+          <span>Humaida</span>
           <span>Electrical Engineer</span>
         </div>
       </motion.div>
     </section>
   );
 }
+
+/* EXPERIENCE ROW */
 
 function ExperienceRow({
   item,
@@ -249,12 +257,12 @@ function ExperienceRow({
   );
 }
 
+/* PROJECT CARD */
+
 function ProjectCard({
   item,
-  index,
 }: {
   item: PortfolioItem;
-  index: number;
 }) {
   return (
     <Link
@@ -269,7 +277,6 @@ function ProjectCard({
           />
         ) : (
           <div className="project-type">
-            <span>0{index + 1} / Research</span>
             <h3>{item.title}</h3>
             <p>{item.category}</p>
           </div>
@@ -281,27 +288,84 @@ function ProjectCard({
           <p className="eyebrow">
             {item.category} · {item.period}
           </p>
+
           <h3>{item.title}</h3>
           <p>{item.organization}</p>
         </div>
+
         <ArrowUpRight size={22} />
       </div>
     </Link>
   );
 }
 
+/* VOLUNTEERING CARD */
+
+function VolunteeringCard({
+  item,
+}: {
+  item: PortfolioItem;
+}) {
+  return (
+    <Link
+      to={`/volunteering/${item.id}`}
+      className="volunteering-card"
+    >
+      <div className="volunteering-image">
+        {item.images.length > 0 ? (
+          <Photo
+            src={item.images[0]}
+            alt={item.title}
+          />
+        ) : (
+          <div className="photo-fallback">
+            <span>H.</span>
+          </div>
+        )}
+      </div>
+
+      <p className="volunteering-period">
+        {item.period}
+      </p>
+
+      <div className="volunteering-info">
+        <div>
+          <h3>{item.title}</h3>
+          <p>{item.organization}</p>
+        </div>
+
+        <ArrowUpRight size={22} />
+      </div>
+    </Link>
+  );
+}
+
+/* HOME PAGE */
+
 function Home() {
   return (
     <>
       <Hero />
 
+      {/* ABOUT */}
+
       <section className="section about-section">
         <div className="container about-grid">
-          <SectionTitle
-            number="01"
-            label="About"
-            title="A little about me."
-          />
+          <div className="about-left">
+            <SectionTitle title="A little about me." />
+
+            <figure className="about-portrait">
+              <img
+                src={`${import.meta.env.BASE_URL}images/profile/about.jpeg`}
+                alt="Humaida at Institut Teknologi PLN"
+                loading="lazy"
+              />
+
+              <figcaption>
+                Institut Teknologi PLN
+              </figcaption>
+            </figure>
+          </div>
 
           <div>
             <p className="large-paragraph">
@@ -310,6 +374,7 @@ function Home() {
 
             <div className="education-block">
               <p className="eyebrow">Education</p>
+
               <h3>{education.university}</h3>
               <p>{education.degree}</p>
               <p>{education.specialization}</p>
@@ -324,34 +389,134 @@ function Home() {
         </div>
       </section>
 
-      <section className="section container">
-        <div className="section-top">
-          <SectionTitle
-            number="02"
-            label="Experience"
-            title="My professional journey."
-          />
+      {/* EXPERIENCE */}
 
-          <Link to="/experience" className="text-link">
-            All experience <ArrowUpRight size={18} />
-          </Link>
-        </div>
+      
+    <section className="section container home-experience">
+      <div className="section-top">
+        <SectionTitle title="Engineering in practice." />
 
-        <div className="experience-list">
-          {experiences.slice(0, 4).map((item) => (
-            <ExperienceRow key={item.id} item={item} />
+        <Link to="/experience" className="text-link">
+          All experience <ArrowUpRight size={18} />
+        </Link>
+      </div>
+
+      {experiences
+        .filter((item) => item.id === "pln-ip")
+        .map((item) => (
+          <article
+            className="featured-experience"
+            key={item.id}
+          >
+            <div className="featured-photos">
+              <Link
+                to={`/experience/${item.id}`}
+                className="featured-main-photo"
+              >
+                <Photo
+                  src={item.images[0]}
+                  alt={item.title}
+                />
+              </Link>
+
+              <Link
+                to={`/experience/${item.id}`}
+                className="featured-side-photo"
+              >
+                <Photo
+                  src={item.images[1]}
+                  alt={item.organization}
+                />
+              </Link>
+            </div>
+
+            <div className="featured-description">
+              <div>
+                <p className="experience-period">
+                  {item.period}
+                </p>
+
+                <h3>{item.organization}</h3>
+
+                <p className="experience-role">
+                  {item.title}
+                </p>
+              </div>
+
+              <div>
+                <p>{item.description}</p>
+
+                <Link
+                  to={`/experience/${item.id}`}
+                  className="text-link"
+                >
+                  View experience
+                  <ArrowUpRight size={17} />
+                </Link>
+              </div>
+            </div>
+          </article>
+        ))}
+
+      <div className="home-experience-grid">
+        {experiences
+          .filter(
+            (item) =>
+              item.id === "pln-emi" ||
+              item.id === "laboratory"
+          )
+          .map((item) => (
+            <Link
+              to={`/experience/${item.id}`}
+              className="home-experience-card"
+              key={item.id}
+            >
+              <div className="home-experience-photo">
+                <Photo
+                  src={item.images[0]}
+                  alt={item.title}
+                />
+              </div>
+
+              <div className="home-experience-info">
+                <div>
+                  <p className="experience-period">
+                    {item.period}
+                  </p>
+
+                  <h3>{item.organization}</h3>
+                  <p>{item.title}</p>
+                </div>
+
+                <ArrowUpRight size={22} />
+              </div>
+            </Link>
           ))}
+      </div>
+
+      <div className="current-career">
+        <div>
+          <p>Currently working at</p>
+          <h3>{profile.company}</h3>
+          <p>{profile.role}</p>
         </div>
-      </section>
+
+        <Link
+          to="/experience/shinryo"
+          className="text-link"
+        >
+          Current role <ArrowUpRight size={18} />
+        </Link>
+      </div>
+    </section>
+
+
+      {/* PROJECTS */}
 
       <section className="section project-section">
         <div className="container">
           <div className="section-top">
-            <SectionTitle
-              number="03"
-              label="Selected Work"
-              title="Research & innovation."
-            />
+            <SectionTitle title="Research & innovation." />
 
             <Link to="/projects" className="text-link">
               View all projects <ArrowUpRight size={18} />
@@ -359,28 +524,29 @@ function Home() {
           </div>
 
           <div className="project-grid">
-            {projects.slice(0, 4).map((item, index) => (
+            {projects.slice(0, 4).map((item) => (
               <ProjectCard
                 key={item.id}
                 item={item}
-                index={index}
               />
             ))}
           </div>
         </div>
       </section>
 
+      {/* EXPERTISE */}
+
       <section className="section container">
-        <SectionTitle
-          number="04"
-          label="Expertise"
-          title="Areas of expertise."
-        />
+        <SectionTitle title="Areas of expertise." />
 
         <div className="skills-grid">
           {skillGroups.map((group) => (
-            <div className="skill-group" key={group.title}>
+            <div
+              className="skill-group"
+              key={group.title}
+            >
               <h3>{group.title}</h3>
+
               {group.skills.map((skill) => (
                 <p key={skill}>{skill}</p>
               ))}
@@ -389,17 +555,19 @@ function Home() {
         </div>
       </section>
 
+      {/* LEADERSHIP AND ORGANIZATIONS */}
+
       <section className="section container">
-        <SectionTitle
-          number="05"
-          label="Leadership"
-          title="Beyond engineering."
-        />
+        <SectionTitle title="Beyond engineering." />
 
         <div className="organization-list">
           {organizations.map((org) => (
-            <article key={org.name} className="organization">
+            <article
+              key={org.name}
+              className="organization"
+            >
               <p className="eyebrow">{org.period}</p>
+
               <h3>{org.name}</h3>
               <strong>{org.role}</strong>
               <p>{org.description}</p>
@@ -408,11 +576,31 @@ function Home() {
         </div>
       </section>
 
+      {/* VOLUNTEERING */}
+
+      <section
+        id="volunteering"
+        className="section container"
+      >
+        <h2 className="volunteering-heading">
+          Volunteering.
+        </h2>
+
+        <div className="volunteering-grid">
+          {volunteering.map((item) => (
+            <VolunteeringCard
+              key={item.id}
+              item={item}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* CREDENTIALS */}
+
       <section className="section credentials-banner">
         <div className="container section-top">
           <SectionTitle
-            number="06"
-            label="Credentials"
             title="Learning never stops."
             description="Professional certifications, academic achievements, and recognition."
           />
@@ -427,41 +615,46 @@ function Home() {
   );
 }
 
+/* PAGE HEADER */
+
 function PageHeader({
-  label,
   title,
   description,
 }: {
-  label: string;
   title: string;
   description: string;
 }) {
   return (
     <div className="page-header">
-      <p className="eyebrow">{label}</p>
       <h1>{title}</h1>
       <p>{description}</p>
     </div>
   );
 }
 
+/* EXPERIENCE PAGE */
+
 function ExperiencePage() {
   return (
     <main className="container page">
       <PageHeader
-        label="01 / Career"
         title="Professional experience."
         description="A journey through electrical engineering, industrial systems, and technical leadership."
       />
 
       <div className="experience-list">
         {experiences.map((item) => (
-          <ExperienceRow key={item.id} item={item} />
+          <ExperienceRow
+            key={item.id}
+            item={item}
+          />
         ))}
       </div>
     </main>
   );
 }
+
+/* PROJECTS PAGE */
 
 function ProjectsPage() {
   const [category, setCategory] = useState("All");
@@ -472,13 +665,14 @@ function ProjectsPage() {
   ];
 
   const filtered = projects.filter(
-    (item) => category === "All" || item.category === category
+    (item) =>
+      category === "All" ||
+      item.category === category
   );
 
   return (
     <main className="container page">
       <PageHeader
-        label="02 / Selected work"
         title="Research & projects."
         description="Exploring practical engineering solutions through technology, automation, and sustainable energy."
       />
@@ -487,7 +681,9 @@ function ProjectsPage() {
         {categories.map((item) => (
           <button
             key={item}
-            className={category === item ? "active" : ""}
+            className={
+              category === item ? "active" : ""
+            }
             onClick={() => setCategory(item)}
           >
             {item}
@@ -496,11 +692,10 @@ function ProjectsPage() {
       </div>
 
       <div className="project-grid">
-        {filtered.map((item, index) => (
+        {filtered.map((item) => (
           <ProjectCard
             key={item.id}
             item={item}
-            index={index}
           />
         ))}
       </div>
@@ -508,14 +703,23 @@ function ProjectsPage() {
   );
 }
 
-function Gallery({ images }: { images: string[] }) {
-  const [selected, setSelected] = useState<number | null>(null);
+/* PHOTO GALLERY */
+
+function Gallery({
+  images,
+}: {
+  images: string[];
+}) {
+  const [selected, setSelected] =
+    useState<number | null>(null);
 
   useEffect(() => {
     if (selected === null) return;
 
     function handleKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setSelected(null);
+      if (event.key === "Escape") {
+        setSelected(null);
+      }
 
       if (event.key === "ArrowRight") {
         setSelected((value) =>
@@ -529,7 +733,8 @@ function Gallery({ images }: { images: string[] }) {
         setSelected((value) =>
           value === null
             ? null
-            : (value - 1 + images.length) % images.length
+            : (value - 1 + images.length) %
+              images.length
         );
       }
     }
@@ -537,7 +742,10 @@ function Gallery({ images }: { images: string[] }) {
     document.addEventListener("keydown", handleKey);
 
     return () => {
-      document.removeEventListener("keydown", handleKey);
+      document.removeEventListener(
+        "keydown",
+        handleKey
+      );
     };
   }, [selected, images.length]);
 
@@ -547,7 +755,9 @@ function Gallery({ images }: { images: string[] }) {
     <section className="gallery-section">
       <h2>Documentation.</h2>
 
-      <div className={`gallery-grid count-${images.length}`}>
+      <div
+        className={`gallery-grid count-${images.length}`}
+      >
         {images.map((src, index) => (
           <button
             key={`${src}-${index}`}
@@ -555,7 +765,10 @@ function Gallery({ images }: { images: string[] }) {
             onClick={() => setSelected(index)}
             aria-label={`Open photograph ${index + 1}`}
           >
-            <Photo src={src} alt={`Documentation ${index + 1}`} />
+            <Photo
+              src={src}
+              alt={`Documentation ${index + 1}`}
+            />
           </button>
         ))}
       </div>
@@ -582,8 +795,10 @@ function Gallery({ images }: { images: string[] }) {
               aria-label="Previous photo"
               onClick={(event) => {
                 event.stopPropagation();
+
                 setSelected(
-                  (selected - 1 + images.length) % images.length
+                  (selected - 1 + images.length) %
+                    images.length
                 );
               }}
             >
@@ -594,7 +809,9 @@ function Gallery({ images }: { images: string[] }) {
           <img
             src={images[selected]}
             alt="Enlarged documentation"
-            onClick={(event) => event.stopPropagation()}
+            onClick={(event) =>
+              event.stopPropagation()
+            }
           />
 
           {images.length > 1 && (
@@ -603,6 +820,7 @@ function Gallery({ images }: { images: string[] }) {
               aria-label="Next photo"
               onClick={(event) => {
                 event.stopPropagation();
+
                 setSelected(
                   (selected + 1) % images.length
                 );
@@ -621,49 +839,79 @@ function Gallery({ images }: { images: string[] }) {
   );
 }
 
+/* DETAIL PAGE */
+
 function DetailPage({
   type,
 }: {
-  type: "experience" | "projects";
+  type: "experience" | "projects" | "volunteering";
 }) {
   const { id } = useParams();
 
-  const data = type === "experience" ? experiences : projects;
-  const item = data.find((entry) => entry.id === id);
+  const data =
+    type === "experience"
+      ? experiences
+      : type === "volunteering"
+        ? volunteering
+        : projects;
+
+  const item = data.find(
+    (entry) => entry.id === id
+  );
 
   if (!item) {
     return <NotFound />;
   }
 
+  const backPath =
+    type === "volunteering"
+      ? "/"
+      : `/${type}`;
+
+  const backLabel =
+    type === "volunteering"
+      ? "home"
+      : type;
+
   return (
     <main className="container detail-page">
-      <Link to={`/${type}`} className="text-link">
-        <ArrowLeft size={18} /> Back to {type}
+      <Link
+        to={backPath}
+        className="text-link"
+      >
+        <ArrowLeft size={18} />
+        Back to {backLabel}
       </Link>
 
       <PageHeader
-        label={`${item.category} / ${item.period}`}
         title={item.title}
         description={item.organization}
       />
 
       {item.images.length > 0 && (
         <div className="detail-cover">
-          <Photo src={item.images[0]} alt={item.title} />
+          <Photo
+            src={item.images[0]}
+            alt={item.title}
+          />
         </div>
       )}
 
       <div className="detail-grid">
         <div>
           <h2>Overview.</h2>
+
           <p>{item.description}</p>
 
           {item.highlights.length > 0 && (
             <>
               <h2>Key contributions.</h2>
+
               <ul>
                 {item.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
+                  <li key={highlight}>
+                    {highlight}
+                  </li>
                 ))}
               </ul>
             </>
@@ -671,13 +919,21 @@ function DetailPage({
         </div>
 
         <aside>
-          <p className="eyebrow">Organization</p>
+          <p className="eyebrow">
+            Organization
+          </p>
+
           <p>{item.organization}</p>
 
           <p className="eyebrow">Period</p>
           <p>{item.period}</p>
 
-          <p className="eyebrow">Technical skills</p>
+          <p className="eyebrow">
+            {type === "volunteering"
+              ? "Skills"
+              : "Technical skills"}
+          </p>
+
           <div className="skill-tags">
             {item.skills.map((skill) => (
               <span key={skill}>{skill}</span>
@@ -686,27 +942,36 @@ function DetailPage({
         </aside>
       </div>
 
-      <Gallery images={item.images} />
+      <Gallery
+        key={item.id}
+        images={item.images}
+      />
     </main>
   );
 }
 
+/* CREDENTIALS PAGE */
+
 function CredentialsPage() {
-  const [category, setCategory] = useState("All");
+  const [category, setCategory] =
+    useState("All");
 
   const categories = [
     "All",
-    ...new Set(certificates.map((item) => item.category)),
+    ...new Set(
+      certificates.map((item) => item.category)
+    ),
   ];
 
   const filtered = certificates.filter(
-    (item) => category === "All" || item.category === category
+    (item) =>
+      category === "All" ||
+      item.category === category
   );
 
   return (
     <main className="container page">
       <PageHeader
-        label="03 / Credentials"
         title="Credentials & recognition."
         description="A collection of professional qualifications, academic achievements, and organizational milestones."
       />
@@ -716,7 +981,9 @@ function CredentialsPage() {
           <button
             key={item}
             onClick={() => setCategory(item)}
-            className={category === item ? "active" : ""}
+            className={
+              category === item ? "active" : ""
+            }
           >
             {item}
           </button>
@@ -725,20 +992,30 @@ function CredentialsPage() {
 
       <div className="certificate-list">
         {filtered.map((item) => (
-          <article className="certificate-row" key={item.id}>
+          <article
+            className="certificate-row"
+            key={item.id}
+          >
             {item.image && (
               <div className="certificate-image">
-                <Photo src={item.image} alt={item.title} />
+                <Photo
+                  src={item.image}
+                  alt={item.title}
+                />
               </div>
             )}
 
             <div className="certificate-info">
               <p className="eyebrow">
                 {item.category}
-                {item.year && ` / ${item.year}`}
+                {item.year && ` · ${item.year}`}
               </p>
+
               <h3>{item.title}</h3>
-              {item.issuer && <p>{item.issuer}</p>}
+
+              {item.issuer && (
+                <p>{item.issuer}</p>
+              )}
             </div>
 
             {item.file ? (
@@ -748,7 +1025,8 @@ function CredentialsPage() {
                 rel="noreferrer"
                 className="text-link"
               >
-                View certificate <ArrowUpRight size={18} />
+                View certificate
+                <ArrowUpRight size={18} />
               </a>
             ) : (
               <span className="certificate-pending">
@@ -762,27 +1040,30 @@ function CredentialsPage() {
   );
 }
 
+/* NOT FOUND */
+
 function NotFound() {
   return (
     <main className="container page">
       <PageHeader
-        label="404"
         title="Page not found."
         description="The requested page is unavailable."
       />
+
       <Link to="/" className="button">
-        Return home <ArrowRight size={18} />
+        Return home
+        <ArrowRight size={18} />
       </Link>
     </main>
   );
 }
 
+/* FOOTER */
+
 function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <p className="eyebrow">Get in touch</p>
-
         <div className="footer-main">
           <h2>
             Let's build something
@@ -806,23 +1087,35 @@ function Footer() {
           <span>
             © {new Date().getFullYear()} Humaida.
           </span>
-          <span>Electrical Engineering Portfolio</span>
+
+          <span>
+            Electrical Engineering Portfolio
+          </span>
         </div>
       </div>
     </footer>
   );
 }
 
+/* MAIN APP AND ROUTING */
+
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+
       <Navbar />
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route
+          path="/"
+          element={<Home />}
+        />
 
-        <Route path="/resume" element={<Resume />} />
+        <Route
+          path="/resume"
+          element={<Resume />}
+        />
 
         <Route
           path="/experience"
@@ -831,7 +1124,9 @@ export default function App() {
 
         <Route
           path="/experience/:id"
-          element={<DetailPage type="experience" />}
+          element={
+            <DetailPage type="experience" />
+          }
         />
 
         <Route
@@ -841,7 +1136,16 @@ export default function App() {
 
         <Route
           path="/projects/:id"
-          element={<DetailPage type="projects" />}
+          element={
+            <DetailPage type="projects" />
+          }
+        />
+
+        <Route
+          path="/volunteering/:id"
+          element={
+            <DetailPage type="volunteering" />
+          }
         />
 
         <Route
@@ -849,7 +1153,10 @@ export default function App() {
           element={<CredentialsPage />}
         />
 
-        <Route path="*" element={<NotFound />} />
+        <Route
+          path="*"
+          element={<NotFound />}
+        />
       </Routes>
 
       <Footer />
