@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "humaida"
+  },
+  "targets": {
+    "humaida-porto": {
+      "hosting": {
+        "humaida": [
+          "humaida"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

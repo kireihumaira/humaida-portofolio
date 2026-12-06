@@ -4,7 +4,7 @@ import Resume from "./Resume";
 import { useEffect, useState } from "react";
 
 import {
-  BrowserRouter,
+  HashRouter,
   Routes,
   Route,
   Link,
@@ -1101,7 +1101,7 @@ function Footer() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ScrollToTop />
 
       <Navbar />
@@ -1160,6 +1160,6 @@ export default function App() {
       </Routes>
 
       <Footer />
-    </BrowserRouter>
+    </HashRouter>
   );
 }
