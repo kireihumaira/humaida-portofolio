@@ -13,7 +13,7 @@ import {
   useLocation,
 } from "react-router-dom";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import {
   ArrowUpRight,
@@ -38,7 +38,10 @@ import {
   volunteering,
 } from "./portfolio";
 
-import type { PortfolioItem } from "./portfolio";
+import type {
+  PortfolioItem,
+  Certificate,
+} from "./portfolio";
 
 /* SCROLL TO TOP */
 
@@ -46,7 +49,121 @@ function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
+  return null;
+}
+
+/* SCROLL REVEAL — lightweight, responsive and progressive enhancement */
+
+function ScrollReveal() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) return;
+
+    const selector = [
+      ".section-heading",
+      ".section-top > .text-link",
+      ".about-portrait",
+      ".large-paragraph",
+      ".education-block",
+      ".featured-main-photo",
+      ".featured-side-photo",
+      ".featured-description > div",
+      ".home-experience-card",
+      ".current-career",
+      ".experience-row",
+      ".project-card",
+      ".other-projects > h2",
+      ".other-project-row",
+      ".skill-group",
+      ".organization",
+      ".volunteering-heading",
+      ".volunteering-card",
+      ".page-header",
+      ".detail-cover",
+      ".detail-grid > div > h2",
+      ".detail-grid > div > p",
+      ".detail-grid > div > ul",
+      ".detail-grid > aside",
+      ".gallery-section > h2",
+      ".gallery-image",
+      ".presentation-heading",
+      ".presentation-viewer",
+      ".certificate-row",
+      ".footer-main > h2",
+      ".footer-social",
+      ".footer-bottom",
+      ".credentials-banner .button",
+    ].join(", ");
+
+    const observed = new Set<Element>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          if (entry.target.classList.contains("reveal-pending")) {
+            entry.target.classList.remove("reveal-pending");
+            entry.target.classList.add("reveal-visible");
+          }
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0, rootMargin: "0px 0px -16px 0px" }
+    );
+
+    function register() {
+      observed.forEach((element) => {
+        if (!element.isConnected) {
+          observer.unobserve(element);
+          observed.delete(element);
+        }
+      });
+
+      document.querySelectorAll(selector).forEach((element) => {
+        if (observed.has(element)) return;
+        observed.add(element);
+
+        // Avoid hiding content already on screen, including on route changes.
+        const rect = element.getBoundingClientRect();
+        if (rect.top >= window.innerHeight - 16) {
+          element.classList.add("reveal-pending");
+        }
+        observer.observe(element);
+      });
+    }
+
+    register();
+
+    // Also register items added by category filters and route updates.
+    const mutations = new MutationObserver(register);
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    function stopReveal() {
+      observer.disconnect();
+      mutations.disconnect();
+      observed.forEach((element) => {
+        element.classList.remove("reveal-pending", "reveal-visible");
+      });
+      observed.clear();
+    }
+
+    function handlePreferenceChange() {
+      if (reducedMotion.matches) stopReveal();
+    }
+
+    reducedMotion.addEventListener("change", handlePreferenceChange);
+
+    return () => {
+      stopReveal();
+      reducedMotion.removeEventListener("change", handlePreferenceChange);
+    };
   }, [pathname]);
 
   return null;
@@ -156,16 +273,19 @@ function SectionTitle({
   );
 }
 
+
+
 /* HERO */
 
 function Hero() {
+  const reduceMotion = useReducedMotion();
   return (
     <section className="hero container">
       <motion.div
         className="hero-content"
-        initial={{ opacity: 0, y: 24 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65 }}
+        transition={{ duration: reduceMotion ? 0 : 0.65 }}
       >
         <p className="hero-intro">Hello, I'm</p>
 
@@ -198,9 +318,9 @@ function Hero() {
 
       <motion.div
         className="hero-visual"
-        initial={{ opacity: 0 }}
+        initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.9 }}
+        transition={{ duration: reduceMotion ? 0 : 0.9 }}
       >
         <div className="portrait">
           <Photo
@@ -524,7 +644,7 @@ function Home() {
           </div>
 
           <div className="project-grid">
-            {projects.slice(0, 4).map((item) => (
+            {projects.filter((item) => item.images.length > 0).slice(0, 4).map((item) => (
               <ProjectCard
                 key={item.id}
                 item={item}
@@ -665,10 +785,11 @@ function ProjectsPage() {
   ];
 
   const filtered = projects.filter(
-    (item) =>
-      category === "All" ||
-      item.category === category
+    (item) => category === "All" || item.category === category
   );
+
+  const visualProjects = filtered.filter((item) => item.images.length > 0);
+  const otherProjects = filtered.filter((item) => item.images.length === 0);
 
   return (
     <main className="container page">
@@ -681,9 +802,8 @@ function ProjectsPage() {
         {categories.map((item) => (
           <button
             key={item}
-            className={
-              category === item ? "active" : ""
-            }
+            className={category === item ? "active" : ""}
+            aria-pressed={category === item}
             onClick={() => setCategory(item)}
           >
             {item}
@@ -691,17 +811,40 @@ function ProjectsPage() {
         ))}
       </div>
 
-      <div className="project-grid">
-        {filtered.map((item) => (
-          <ProjectCard
-            key={item.id}
-            item={item}
-          />
-        ))}
-      </div>
+      {visualProjects.length > 0 && (
+        <div className="project-grid">
+          {visualProjects.map((item) => (
+            <ProjectCard key={item.id} item={item} />
+          ))}
+        </div>
+      )}
+
+      {otherProjects.length > 0 && (
+        <section className="other-projects">
+          <h2>Other projects.</h2>
+          <div className="other-project-list">
+            {otherProjects.map((item) => (
+              <Link
+                key={item.id}
+                to={`/projects/${item.id}`}
+                className="other-project-row"
+              >
+                <span className="other-project-year">{item.period}</span>
+                <div className="other-project-info">
+                  <h3>{item.title}</h3>
+                  <p>{item.organization}</p>
+                  <p className="other-project-description">{item.description}</p>
+                </div>
+                <ArrowUpRight size={22} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }
+
 
 /* PHOTO GALLERY */
 
@@ -839,6 +982,125 @@ function Gallery({
   );
 }
 
+
+function PresentationViewer({
+  slides,
+  pdf,
+}: {
+  slides: string[];
+  pdf?: string;
+}) {
+  const [current, setCurrent] = useState(0);
+
+  if (slides.length === 0) return null;
+
+  const previousSlide = () => {
+    setCurrent((value) =>
+      Math.max(0, value - 1)
+    );
+  };
+
+  const nextSlide = () => {
+    setCurrent((value) =>
+      Math.min(slides.length - 1, value + 1)
+    );
+  };
+
+  return (
+    <section className="presentation-section">
+      <div className="presentation-heading">
+        <div>
+          <h2>Project presentation.</h2>
+
+          <p>
+            Explore the project design,
+            development process, and technical
+            documentation.
+          </p>
+        </div>
+
+        {pdf && (
+          <a
+            href={pdf}
+            download
+            className="text-link"
+          >
+            Download PDF
+            <ArrowUpRight size={17} />
+          </a>
+        )}
+      </div>
+
+      <div className="presentation-viewer">
+
+        <div className="presentation-stage">
+          <img
+            src={slides[current]}
+            alt={`Presentation slide ${current + 1}`}
+          />
+        </div>
+
+        <div className="presentation-controls">
+
+          <button
+            type="button"
+            onClick={previousSlide}
+            disabled={current === 0}
+            aria-label="Previous slide"
+          >
+            <ChevronLeft size={20} />
+            <span>Previous</span>
+          </button>
+
+          <span className="presentation-counter">
+            {current + 1} / {slides.length}
+          </span>
+
+          <button
+            type="button"
+            onClick={nextSlide}
+            disabled={
+              current === slides.length - 1
+            }
+            aria-label="Next slide"
+          >
+            <span>Next</span>
+            <ChevronRight size={20} />
+          </button>
+
+        </div>
+
+        <div className="presentation-thumbnails">
+          {slides.map((src, index) => (
+            <button
+              type="button"
+              key={src}
+              className={
+                current === index
+                  ? "slide-thumbnail active"
+                  : "slide-thumbnail"
+              }
+              onClick={() => setCurrent(index)}
+              aria-label={`View slide ${index + 1}`}
+              aria-pressed={current === index}
+            >
+              <img
+                src={src}
+                alt={`Slide ${index + 1}`}
+                loading="lazy"
+              />
+
+              <span>{index + 1}</span>
+            </button>
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
+
 /* DETAIL PAGE */
 
 function DetailPage({
@@ -942,19 +1204,184 @@ function DetailPage({
         </aside>
       </div>
 
-      <Gallery
-        key={item.id}
-        images={item.images}
+      
+    {item.presentation && (
+      <PresentationViewer
+        key={`${item.id}-presentation`}
+        slides={item.presentation.slides}
+        pdf={item.presentation.pdf}
       />
+    )}
+
+    <Gallery
+      key={item.id}
+      images={item.images}
+    />
+
     </main>
+  );
+}
+
+
+function DocumentViewer({
+  certificate,
+  onClose,
+}: {
+  certificate: Certificate;
+  onClose: () => void;
+}) {
+  const [current, setCurrent] = useState(0);
+
+  const pages = certificate.pages ?? [];
+
+  useEffect(() => {
+    const previousOverflow =
+      document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        onClose();
+      }
+
+      if (event.key === "ArrowRight") {
+        setCurrent((value) =>
+          Math.min(pages.length - 1, value + 1)
+        );
+      }
+
+      if (event.key === "ArrowLeft") {
+        setCurrent((value) =>
+          Math.max(0, value - 1)
+        );
+      }
+    }
+
+    document.addEventListener(
+      "keydown",
+      handleKey
+    );
+
+    return () => {
+      document.body.style.overflow =
+        previousOverflow;
+
+      document.removeEventListener(
+        "keydown",
+        handleKey
+      );
+    };
+  }, [onClose, pages.length]);
+
+  if (pages.length === 0) return null;
+
+  return (
+    <div
+      className="document-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label={certificate.title}
+      onClick={onClose}
+    >
+      <div
+        className="document-modal"
+        onClick={(event) =>
+          event.stopPropagation()
+        }
+      >
+        <div className="document-header">
+          <div>
+            <h2>{certificate.title}</h2>
+            <p>{certificate.issuer}</p>
+          </div>
+
+          <button
+            type="button"
+            className="document-close"
+            onClick={onClose}
+            aria-label="Close document"
+            autoFocus
+          >
+            <X size={26} />
+          </button>
+        </div>
+
+        <div className="document-stage">
+          <img
+            src={pages[current]}
+            alt={`Document page ${current + 1}`}
+          />
+        </div>
+
+        <div className="document-controls">
+          <button
+            type="button"
+            disabled={current === 0}
+            onClick={() =>
+              setCurrent((value) => value - 1)
+            }
+          >
+            <ChevronLeft size={20} />
+            Previous
+          </button>
+
+          <span>
+            {current + 1} / {pages.length}
+          </span>
+
+          <button
+            type="button"
+            disabled={
+              current === pages.length - 1
+            }
+            onClick={() =>
+              setCurrent((value) => value + 1)
+            }
+          >
+            Next
+            <ChevronRight size={20} />
+          </button>
+        </div>
+
+        <div className="document-thumbnails">
+          {pages.map((src, index) => (
+            <button
+              type="button"
+              key={src}
+              className={
+                current === index
+                  ? "document-thumbnail active"
+                  : "document-thumbnail"
+              }
+              onClick={() => setCurrent(index)}
+              aria-label={`View page ${index + 1}`}
+              aria-pressed={current === index}
+            >
+              <img
+                src={src}
+                alt={`Page ${index + 1}`}
+                loading="lazy"
+              />
+
+              <span>{index + 1}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
 /* CREDENTIALS PAGE */
 
+
 function CredentialsPage() {
   const [category, setCategory] =
     useState("All");
+
+  const [selectedCertificate, setSelectedCertificate] =
+    useState<Certificate | null>(null);
 
   const categories = [
     "All",
@@ -1016,9 +1443,26 @@ function CredentialsPage() {
               {item.issuer && (
                 <p>{item.issuer}</p>
               )}
+
+              {item.pages && item.pages.length > 0 && (
+                <p className="certificate-page-count">
+                  {item.pages.length} pages
+                </p>
+              )}
             </div>
 
-            {item.file ? (
+            {item.pages && item.pages.length > 0 ? (
+              <button
+                type="button"
+                className="text-link certificate-view-button"
+                onClick={() =>
+                  setSelectedCertificate(item)
+                }
+              >
+                View certificate
+                <ArrowUpRight size={18} />
+              </button>
+            ) : item.file ? (
               <a
                 href={item.file}
                 target="_blank"
@@ -1036,9 +1480,20 @@ function CredentialsPage() {
           </article>
         ))}
       </div>
+
+      {selectedCertificate && (
+        <DocumentViewer
+          key={selectedCertificate.id}
+          certificate={selectedCertificate}
+          onClose={() =>
+            setSelectedCertificate(null)
+          }
+        />
+      )}
     </main>
   );
 }
+
 
 /* NOT FOUND */
 
@@ -1103,6 +1558,7 @@ export default function App() {
   return (
     <HashRouter>
       <ScrollToTop />
+      <ScrollReveal />
 
       <Navbar />
 

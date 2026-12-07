@@ -1,3 +1,4 @@
+
 export interface PortfolioItem {
   id: string;
   title: string;
@@ -8,7 +9,14 @@ export interface PortfolioItem {
   highlights: string[];
   skills: string[];
   images: string[];
+
+  presentation?: {
+    slides: string[];
+    pdf?: string;
+  };
 }
+
+
 
 export interface Certificate {
   id: number;
@@ -18,7 +26,9 @@ export interface Certificate {
   year: string;
   image?: string;
   file?: string;
+  pages?: string[];
 }
+
 
 export const profile = {
   name: "Humaida",
@@ -40,11 +50,34 @@ export const experiences: PortfolioItem[] = [
     organization: "Shinryo Corporation",
     period: "Present",
     category: "Electrical Engineering",
+    
     description:
-      "Currently working as an Assistant Electrical Engineer at Shinryo Corporation.",
-    highlights: [],
-    skills: ["Electrical Engineering"],
-    images: [],
+      "Currently working as an Assistant Electrical Engineer at PT Shinryo Indonesia, an MEP (Mechanical, Electrical, and Plumbing) contractor. Involved in electrical system design, lighting calculations, illumination analysis, and Building Management System (BMS) integration, supporting the development of efficient and reliable building electrical systems.",
+
+    highlights: [
+      "Performed lighting calculations and illumination analysis using DIALux evo to evaluate lux levels and ensure compliance with lighting standards.",
+      "Supported the development and optimization of lighting designs for building electrical systems.",
+      "Assisted in the design, coordination, and technical evaluation of electrical systems, including lighting and speaker installations.",
+      "Supported electrical system integration in accordance with Mechanical, Electrical, and Plumbing (MEP) project requirements.",
+      "Assisted in the design, coordination, and integration of Building Management System (BMS) components.",
+      "Supported the monitoring and control of building electrical systems to improve operational efficiency.",
+    ],
+
+    skills: [
+      "DIALux evo",
+      "Lighting Design",
+      "Illumination Analysis",
+      "Lux Calculation",
+      "Electrical System Design",
+      "MEP Engineering",
+      "Building Management System (BMS)",
+      "Electrical System Integration",
+      "Electrical Coordination",
+    ],
+
+    images: [
+         "/images/experience/shinryo/cover.jpeg",
+    ],
   },
   {
     id: "kentford",
@@ -104,7 +137,6 @@ export const experiences: PortfolioItem[] = [
       "/images/experience/pln-ip/cover.JPG",
       "/images/experience/pln-ip/01.jpg",
       "/images/experience/pln-ip/02.jpg",
-      "/images/experience/pln-ip/03.jpg",
     ],
   },
   {
@@ -260,18 +292,6 @@ export const projects: PortfolioItem[] = [
     ],
   },
   {
-    id: "hybrid-energy",
-    title: "Hybrid Solar–Wind Energy",
-    organization: "SOTECH — Pertamina",
-    period: "2024",
-    category: "Renewable Energy",
-    description:
-      "Sustainable agricultural energy innovation combining solar and wind power.",
-    highlights: ["Lead Researcher"],
-    skills: ["Solar Power", "Wind Power"],
-    images: [],
-  },
-  {
     id: "irrigation",
     title: "Automatic Plant Irrigation",
     organization: "Institut Teknologi PLN",
@@ -281,17 +301,41 @@ export const projects: PortfolioItem[] = [
       "Automatic plant irrigation system based on the Omron CP2E-N PLC.",
     highlights: ["Lead Researcher"],
     skills: ["PLC", "Automation", "Omron"],
-    images: [],
-  },
+    images: [
+        "/images/projects/irrigation/cover.jpeg",
+        "/images/projects/irrigation/01.jpeg",
+        "/images/projects/irrigation/02.jpeg",
+        "/images/projects/irrigation/03.jpeg",
+    ],
+
+    
+    presentation: {
+      slides: Array.from(
+        { length: 9 },
+        (_, index) =>
+          `${import.meta.env.BASE_URL}images/projects/irrigation/slides/Slide${index + 1}.PNG`
+      ),
+
+      pdf: `${import.meta.env.BASE_URL}documents/projects/irrigation.pdf`,
+    },
+
+
+      },
+
   {
     id: "aerosolar",
-    title: "Aerosolar",
+    title: "Aerosolar — Hybrid Solar & Wind Energy",
     organization: "PKM Karsa Cipta",
     period: "2024",
     category: "Renewable Energy",
     description:
       "Contributed to the research and development of Aerosolar, a hybrid renewable energy prototype integrating wind and solar power sources to provide environmentally friendly lighting for small alleyways. Involved in renewable energy integration, electrical system design, component selection, and prototype development. The project aimed to explore a sustainable and energy-efficient lighting solution for areas with limited access to conventional electricity.",
-    highlights: ["Research Team Member"],
+    highlights: [
+        "Research Team Member",
+        "Recipient of national PKM-KC funding in 2024.",
+        "Developed a hybrid solar and wind energy prototype.",
+        "Designed a renewable energy solution for environmentally friendly alleyway lighting.",
+      ],
     skills: ["Renewable Energy", "Prototyping"],
     images: [
         "/images/projects/aerosolar/cover.jfif",
@@ -474,6 +518,35 @@ export const certificates: Certificate[] = [
     image: "/certificates/bem.jpg",
     file: "/certificates/bem.jpg",
   },
+
+
+{
+  id: 10,
+  title: "PLN Merit Scholarship Recipient",
+  issuer: "Institut Teknologi PLN",
+  category: "Scholarship",
+  year: "2023",
+
+  image: "/certificates/beasiswa/page-1.jpg",
+
+  pages: [
+    `${import.meta.env.BASE_URL}certificates/beasiswa/page-1.jpg`,
+    `${import.meta.env.BASE_URL}certificates/beasiswa/page-2.jpg`,
+    `${import.meta.env.BASE_URL}certificates/beasiswa/page-3.jpg`,
+    `${import.meta.env.BASE_URL}certificates/beasiswa/page-4.jpg`,
+  ],
+},
+
+{
+  id: 11,
+  title: "PKM-KC Funding Recipient — Aerosolar",
+  issuer: "Ditjen Diktiristek – Kemendikbudristek",
+  category: "Awards",
+  year: "2024",
+  image: "/certificates/pkm.jpg",
+  file: "/certificates/pkm.jpg",
+},
+
 ];
 
 
@@ -603,3 +676,24 @@ export const volunteering: PortfolioItem[] = [
     ],
   },
 ];
+
+// Resolve local public assets for both localhost and subdirectory hosting.
+function publicAsset(path: string): string {
+  const base = import.meta.env.BASE_URL;
+  if (!path.startsWith("/") || path.startsWith("//") || path.startsWith(base)) {
+    return path;
+  }
+  return base + path.replace(/^\/+/, "");
+}
+
+profile.image = publicAsset(profile.image);
+profile.resume = publicAsset(profile.resume);
+
+[...experiences, ...projects, ...volunteering].forEach((item) => {
+  item.images = item.images.map(publicAsset);
+});
+
+certificates.forEach((item) => {
+  if (item.image) item.image = publicAsset(item.image);
+  if (item.file) item.file = publicAsset(item.file);
+});
