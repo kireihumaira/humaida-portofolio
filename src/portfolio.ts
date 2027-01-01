@@ -9,6 +9,8 @@ export interface PortfolioItem {
   highlights: string[];
   skills: string[];
   images: string[];
+  homeSlot?: "featured" | "highlight" | "current" | "regular";
+  featured?: boolean;
 
   presentation?: {
     slides: string[];
@@ -19,7 +21,7 @@ export interface PortfolioItem {
 
 
 export interface Certificate {
-  id: number;
+  id: string | number;
   title: string;
   issuer: string;
   category: string;

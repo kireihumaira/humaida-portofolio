@@ -27,16 +27,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-import {
-  profile,
-  experiences,
-  projects,
-  education,
-  organizations,
-  skillGroups,
-  certificates,
-  volunteering,
-} from "./portfolio";
+import { PortfolioProvider, usePortfolio } from "./cms";
 
 import type {
   PortfolioItem,
@@ -178,13 +169,9 @@ function Photo({
   src: string;
   alt: string;
 }) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
-  useEffect(() => {
-    setFailed(false);
-  }, [src]);
-
-  if (failed) {
+  if (failedSrc === src) {
     return (
       <div className="photo-fallback">
         <span>H.</span>
@@ -197,7 +184,7 @@ function Photo({
       src={src}
       alt={alt}
       loading="lazy"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(src)}
     />
   );
 }
@@ -205,6 +192,7 @@ function Photo({
 /* NAVBAR */
 
 function Navbar() {
+  const { profile } = usePortfolio();
   const [open, setOpen] = useState(false);
 
   const links = [
@@ -218,7 +206,7 @@ function Navbar() {
     <header className="navbar">
       <div className="container nav-inner">
         <Link to="/" className="brand">
-          humaida<span>.</span>
+          {profile.name.toLowerCase()}<span>.</span>
         </Link>
 
         <nav className={open ? "nav-links open" : "nav-links"}>
@@ -278,7 +266,14 @@ function SectionTitle({
 /* HERO */
 
 function Hero() {
+  const { profile } = usePortfolio();
   const reduceMotion = useReducedMotion();
+  const commaIdx = profile.headline.indexOf(",");
+  const headlineLead =
+    commaIdx >= 0 ? profile.headline.slice(0, commaIdx + 1) : profile.headline;
+  const headlineEmphasis =
+    commaIdx >= 0 ? profile.headline.slice(commaIdx + 1).trim() : "";
+
   return (
     <section className="hero container">
       <motion.div
@@ -289,16 +284,20 @@ function Hero() {
       >
         <p className="hero-intro">Hello, I'm</p>
 
-        <h1>Humaida.</h1>
+        <h1>{profile.name}.</h1>
 
         <h2>
-          Electrical engineering,
-          <br />
-          <em>research & innovation.</em>
+          {headlineLead}
+          {headlineEmphasis && (
+            <>
+              <br />
+              <em>{headlineEmphasis}</em>
+            </>
+          )}
         </h2>
 
         <p className="hero-description">
-          Assistant Electrical Engineer at{" "}
+          {profile.role} at{" "}
           <strong>{profile.company}</strong>.
           Interested in instrumentation, industrial
           control, and sustainable energy systems.
@@ -325,12 +324,12 @@ function Hero() {
         <div className="portrait">
           <Photo
             src={profile.image}
-            alt="Professional portrait"
+            alt={`${profile.name} professional portrait`}
           />
         </div>
 
         <div className="photo-caption">
-          <span>Humaida</span>
+          <span>{profile.name}</span>
           <span>Electrical Engineer</span>
         </div>
       </motion.div>
@@ -463,6 +462,34 @@ function VolunteeringCard({
 /* HOME PAGE */
 
 function Home() {
+  const {
+    profile,
+    education,
+    experiences,
+    projects,
+    skillGroups,
+    organizations,
+    volunteering,
+  } = usePortfolio();
+
+  const featuredExperience =
+    experiences.find((item) => item.homeSlot === "featured") ??
+    experiences.find((item) => item.images.length >= 2);
+  const highlightExperiences = experiences.filter(
+    (item) => item.homeSlot === "highlight"
+  );
+  const currentExperience = experiences.find(
+    (item) => item.homeSlot === "current"
+  );
+  const featuredProjects = projects.filter(
+    (item) => item.featured && item.images.length > 0
+  );
+  const homeProjects = (
+    featuredProjects.length > 0
+      ? featuredProjects
+      : projects.filter((item) => item.images.length > 0)
+  ).slice(0, 4);
+
   return (
     <>
       <Hero />
@@ -476,13 +503,13 @@ function Home() {
 
             <figure className="about-portrait">
               <img
-                src={`${import.meta.env.BASE_URL}images/profile/about.jpeg`}
-                alt="Humaida at Institut Teknologi PLN"
+                src={profile.aboutImage}
+                alt={`${profile.name} at ${profile.aboutCaption}`}
                 loading="lazy"
               />
 
               <figcaption>
-                Institut Teknologi PLN
+                {profile.aboutCaption}
               </figcaption>
             </figure>
           </div>
@@ -521,53 +548,55 @@ function Home() {
         </Link>
       </div>
 
-      {experiences
-        .filter((item) => item.id === "pln-ip")
-        .map((item) => (
+      {featuredExperience && (
           <article
             className="featured-experience"
-            key={item.id}
+            key={featuredExperience.id}
           >
             <div className="featured-photos">
-              <Link
-                to={`/experience/${item.id}`}
-                className="featured-main-photo"
-              >
-                <Photo
-                  src={item.images[0]}
-                  alt={item.title}
-                />
-              </Link>
+              {featuredExperience.images[0] && (
+                <Link
+                  to={`/experience/${featuredExperience.id}`}
+                  className="featured-main-photo"
+                >
+                  <Photo
+                    src={featuredExperience.images[0]}
+                    alt={featuredExperience.title}
+                  />
+                </Link>
+              )}
 
-              <Link
-                to={`/experience/${item.id}`}
-                className="featured-side-photo"
-              >
-                <Photo
-                  src={item.images[1]}
-                  alt={item.organization}
-                />
-              </Link>
+              {featuredExperience.images[1] && (
+                <Link
+                  to={`/experience/${featuredExperience.id}`}
+                  className="featured-side-photo"
+                >
+                  <Photo
+                    src={featuredExperience.images[1]}
+                    alt={featuredExperience.organization}
+                  />
+                </Link>
+              )}
             </div>
 
             <div className="featured-description">
               <div>
                 <p className="experience-period">
-                  {item.period}
+                  {featuredExperience.period}
                 </p>
 
-                <h3>{item.organization}</h3>
+                <h3>{featuredExperience.organization}</h3>
 
                 <p className="experience-role">
-                  {item.title}
+                  {featuredExperience.title}
                 </p>
               </div>
 
               <div>
-                <p>{item.description}</p>
+                <p>{featuredExperience.description}</p>
 
                 <Link
-                  to={`/experience/${item.id}`}
+                  to={`/experience/${featuredExperience.id}`}
                   className="text-link"
                 >
                   View experience
@@ -576,27 +605,24 @@ function Home() {
               </div>
             </div>
           </article>
-        ))}
+      )}
 
-      <div className="home-experience-grid">
-        {experiences
-          .filter(
-            (item) =>
-              item.id === "pln-emi" ||
-              item.id === "laboratory"
-          )
-          .map((item) => (
+      {highlightExperiences.length > 0 && (
+        <div className="home-experience-grid">
+          {highlightExperiences.map((item) => (
             <Link
               to={`/experience/${item.id}`}
               className="home-experience-card"
               key={item.id}
             >
-              <div className="home-experience-photo">
-                <Photo
-                  src={item.images[0]}
-                  alt={item.title}
-                />
-              </div>
+              {item.images[0] && (
+                <div className="home-experience-photo">
+                  <Photo
+                    src={item.images[0]}
+                    alt={item.title}
+                  />
+                </div>
+              )}
 
               <div className="home-experience-info">
                 <div>
@@ -612,17 +638,24 @@ function Home() {
               </div>
             </Link>
           ))}
-      </div>
+        </div>
+      )}
 
       <div className="current-career">
         <div>
           <p>Currently working at</p>
-          <h3>{profile.company}</h3>
-          <p>{profile.role}</p>
+          <h3>{currentExperience?.organization || profile.company}</h3>
+          <p>{currentExperience?.title || profile.role}</p>
         </div>
 
         <Link
-          to="/experience/shinryo"
+          to={
+            currentExperience
+              ? `/experience/${currentExperience.id}`
+              : experiences[0]
+                ? `/experience/${experiences[0].id}`
+                : "/experience"
+          }
           className="text-link"
         >
           Current role <ArrowUpRight size={18} />
@@ -644,7 +677,7 @@ function Home() {
           </div>
 
           <div className="project-grid">
-            {projects.filter((item) => item.images.length > 0).slice(0, 4).map((item) => (
+            {homeProjects.map((item) => (
               <ProjectCard
                 key={item.id}
                 item={item}
@@ -755,6 +788,7 @@ function PageHeader({
 /* EXPERIENCE PAGE */
 
 function ExperiencePage() {
+  const { experiences } = usePortfolio();
   return (
     <main className="container page">
       <PageHeader
@@ -777,6 +811,7 @@ function ExperiencePage() {
 /* PROJECTS PAGE */
 
 function ProjectsPage() {
+  const { projects } = usePortfolio();
   const [category, setCategory] = useState("All");
 
   const categories = [
@@ -1108,6 +1143,7 @@ function DetailPage({
 }: {
   type: "experience" | "projects" | "volunteering";
 }) {
+  const { experiences, volunteering, projects } = usePortfolio();
   const { id } = useParams();
 
   const data =
@@ -1377,6 +1413,7 @@ function DocumentViewer({
 
 
 function CredentialsPage() {
+  const { certificates } = usePortfolio();
   const [category, setCategory] =
     useState("All");
 
@@ -1516,6 +1553,7 @@ function NotFound() {
 /* FOOTER */
 
 function Footer() {
+  const { profile } = usePortfolio();
   return (
     <footer className="footer">
       <div className="container">
@@ -1540,7 +1578,7 @@ function Footer() {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} Humaida.
+            © {new Date().getFullYear()} {profile.name}.
           </span>
 
           <span>
@@ -1556,66 +1594,68 @@ function Footer() {
 
 export default function App() {
   return (
-    <HashRouter>
-      <ScrollToTop />
-      <ScrollReveal />
+    <PortfolioProvider>
+      <HashRouter>
+        <ScrollToTop />
+        <ScrollReveal />
 
-      <Navbar />
+        <Navbar />
 
-      <Routes>
-        <Route
-          path="/"
-          element={<Home />}
-        />
+        <Routes>
+          <Route
+            path="/"
+            element={<Home />}
+          />
 
-        <Route
-          path="/resume"
-          element={<Resume />}
-        />
+          <Route
+            path="/resume"
+            element={<Resume />}
+          />
 
-        <Route
-          path="/experience"
-          element={<ExperiencePage />}
-        />
+          <Route
+            path="/experience"
+            element={<ExperiencePage />}
+          />
 
-        <Route
-          path="/experience/:id"
-          element={
-            <DetailPage type="experience" />
-          }
-        />
+          <Route
+            path="/experience/:id"
+            element={
+              <DetailPage type="experience" />
+            }
+          />
 
-        <Route
-          path="/projects"
-          element={<ProjectsPage />}
-        />
+          <Route
+            path="/projects"
+            element={<ProjectsPage />}
+          />
 
-        <Route
-          path="/projects/:id"
-          element={
-            <DetailPage type="projects" />
-          }
-        />
+          <Route
+            path="/projects/:id"
+            element={
+              <DetailPage type="projects" />
+            }
+          />
 
-        <Route
-          path="/volunteering/:id"
-          element={
-            <DetailPage type="volunteering" />
-          }
-        />
+          <Route
+            path="/volunteering/:id"
+            element={
+              <DetailPage type="volunteering" />
+            }
+          />
 
-        <Route
-          path="/credentials"
-          element={<CredentialsPage />}
-        />
+          <Route
+            path="/credentials"
+            element={<CredentialsPage />}
+          />
 
-        <Route
-          path="*"
-          element={<NotFound />}
-        />
-      </Routes>
+          <Route
+            path="*"
+            element={<NotFound />}
+          />
+        </Routes>
 
-      <Footer />
-    </HashRouter>
+        <Footer />
+      </HashRouter>
+    </PortfolioProvider>
   );
 }
