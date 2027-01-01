@@ -11,26 +11,23 @@ import {
   ZoomOut,
 } from "lucide-react";
 
-import { profile } from "./portfolio";
-
-const cvPages = [
-  "/documents/cv-page-1.jpg",
-  "/documents/cv-page-2.jpg",
-];
+import { usePortfolio } from "./cms";
 
 export default function Resume() {
+  const { cvPages, profile, resumeMeta } = usePortfolio();
   const [pageNumber, setPageNumber] = useState(1);
   const [zoom, setZoom] = useState(100);
 
   const totalPages = cvPages.length;
+  const activePage = totalPages > 0 ? Math.min(pageNumber, totalPages) : 0;
 
   function previousPage() {
-    setPageNumber((page) => Math.max(1, page - 1));
+    setPageNumber((page) => Math.max(1, Math.min(page, totalPages) - 1));
   }
 
   function nextPage() {
     setPageNumber((page) =>
-      Math.min(totalPages, page + 1)
+      Math.min(totalPages, Math.max(1, page) + 1)
     );
   }
 
@@ -56,17 +53,16 @@ export default function Resume() {
             Professional profile
           </p>
 
-          <h1>Résumé.</h1>
+          <h1>{resumeMeta.title}</h1>
 
           <p className="resume-description">
-            Professional experience, education,
-            technical expertise, and qualifications.
+            {resumeMeta.description}
           </p>
         </div>
 
         <a
           href={profile.resume}
-          download="Humaida-CV.pdf"
+          download={`${profile.name}-CV.pdf`}
           className="button"
         >
           <Download size={18} />
@@ -86,21 +82,21 @@ export default function Resume() {
               type="button"
               aria-label="Previous page"
               title="Previous page"
-              disabled={pageNumber <= 1}
+              disabled={activePage <= 1}
               onClick={previousPage}
             >
               <ChevronLeft size={20} />
             </button>
 
             <span>
-              {pageNumber} / {totalPages}
+              {activePage} / {totalPages}
             </span>
 
             <button
               type="button"
               aria-label="Next page"
               title="Next page"
-              disabled={pageNumber >= totalPages}
+              disabled={activePage >= totalPages}
               onClick={nextPage}
             >
               <ChevronRight size={20} />
@@ -138,7 +134,7 @@ export default function Resume() {
           {/* Download PDF */}
           <a
             href={profile.resume}
-            download="Humaida-CV.pdf"
+            download={`${profile.name}-CV.pdf`}
             className="resume-download-icon"
             aria-label="Download CV"
             title="Download CV"
@@ -151,27 +147,29 @@ export default function Resume() {
         {/* CV Image Preview */}
         <div className="resume-image-container">
 
-          <div
-            className="resume-image-wrapper"
-            style={{
-              width: `${zoom}%`,
-              maxWidth: `${850 * zoom / 100}px`,
-            }}
-          >
-            <img
-              src={cvPages[pageNumber - 1]}
-              alt={`Humaida Curriculum Vitae, page ${pageNumber}`}
-              className="resume-image"
-              draggable={false}
-            />
-          </div>
+          {activePage > 0 && (
+            <div
+              className="resume-image-wrapper"
+              style={{
+                width: `${zoom}%`,
+                maxWidth: `${850 * zoom / 100}px`,
+              }}
+            >
+              <img
+                src={cvPages[activePage - 1]}
+                alt={`${profile.name} Curriculum Vitae, page ${activePage}`}
+                className="resume-image"
+                draggable={false}
+              />
+            </div>
+          )}
 
         </div>
 
       </div>
 
       <p className="resume-note">
-        Curriculum Vitae — Humaida
+        Curriculum Vitae — {profile.name}
       </p>
 
     </main>
